@@ -1,13 +1,13 @@
 const products = [
-  { id: "myo", name: "🧘 Myo-Inositol", price: 310000 },
-  { id: "carnitine", name: "⚡ L-Carnitine (1000 mg)", price: 385000 },
-  { id: "d3", name: "☀️ Vitamin D-3 (50 000 IU)", price: 235000 },
-  { id: "fish", name: "🐟 Omega-3 Fish Oil (Sports Research)", price: 450000 },
-  { id: "k2", name: "🦴 Vitamin D3 + K2 (Sports Research)", price: 355000 },
-  { id: "super", name: "💙 Super Omega 3 (1 200 mg Omega-3s + 30 Soft Gels Free)", price: 395000 },
-  { id: "amino", name: "💪 Tri Amino", price: 240000 },
-  { id: "digest", name: "🌿 Digest Basic", price: 260000 },
-  { id: "selenium", name: "🛡️ Selenium (100 mcg)", price: 120000 },
+  { id: "myo", name: "Myo-Inositol", price: 310000, image: "myo-inositol.jpg" },
+  { id: "carnitine", name: "L-Carnitine (1000 mg)", price: 385000, image: "l-carnitine.jpg" },
+  { id: "d3", name: "Vitamin D-3 (50 000 IU)", price: 235000, image: "vitamin-d3.jpg" },
+  { id: "fish", name: "Omega-3 Fish Oil (Sports Research)", price: 450000, image: "omega-3-fish-oil.jpg" },
+  { id: "k2", name: "Vitamin D3 + K2 (Sports Research)", price: 355000, image: "vitamin-d3-k2.jpg" },
+  { id: "super", name: "Super Omega 3 (1 200 mg Omega-3s + 30 Soft Gels Free)", price: 395000, image: "super-omega-3.jpg" },
+  { id: "amino", name: "Tri Amino", price: 240000, image: "tri-amino.jpg" },
+  { id: "digest", name: "Digest Basic", price: 260000, image: "digest-basic.jpg" },
+  { id: "selenium", name: "Selenium (100 mcg)", price: 120000, image: "selenium.jpg" },
 ];
 
 const copy = {
@@ -51,7 +51,11 @@ function changeQuantity(id, amount) {
 function renderCatalog(text) {
   return products.map((product) => {
     const quantity = cart[product.id] || 0;
+    const picture = product.image
+      ? `<img class="product-image" src="${product.image}" alt="${product.name}">`
+      : `<div class="product-image product-placeholder">🌿<br><span>Фото скоро</span></div>`;
     return `<article class="product">
+      <div class="image-wrap">${picture}<span class="badge">NEW</span></div>
       <h2>${product.name}</h2>
       <p class="price">${formatPrice(product.price)} ${text.sum}</p>
       <div class="quantity">
