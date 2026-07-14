@@ -16,7 +16,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-.app { max-width: 680px; margin: auto; padding: 28px 16px 40px; }
+.app { max-width: 680px; margin: auto; padding: 28px 16px 110px; }
 .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; margin: 0 0 8px; font-size: 12px; }
 h1 { margin: 0; font-size: 28px; }
 .subtitle { margin: 9px 0 22px; color: var(--muted); }
@@ -40,3 +40,26 @@ h1 { margin: 0; font-size: 28px; }
   border-radius: 10px; padding: 12px; font-weight: 700; font-size: 15px;
 }
 .buy:active { opacity: .82; }
+
+.quantity { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.counter { display: flex; align-items: center; gap: 12px; }
+.counter button {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--bg); color: var(--accent); font-size: 20px; font-weight: 700;
+}
+.counter strong { min-width: 16px; text-align: center; }
+.cart-button {
+  position: fixed; bottom: 18px; left: 16px; right: 16px; max-width: 648px; margin: auto;
+  border: 0; border-radius: 13px; padding: 15px; background: #1d302a; color: white;
+  font-size: 16px; font-weight: 700; box-shadow: 0 7px 22px rgba(29, 48, 42, .26);
+}
+.hidden { display: none; }
+.cart-header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+.back { border: 0; background: transparent; color: var(--accent); font-size: 15px; font-weight: 700; }
+.cart-line { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 13px 0; }
+.cart-line p { margin: 0; }
+.total { display: flex; justify-content: space-between; margin: 18px 0; font-size: 19px; font-weight: 700; }
+.payment-method { width: 100%; margin: 0 0 10px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); text-align: left; font-size: 16px; font-weight: 700; }
+.payment-method:hover { border-color: var(--accent); }
+.payment-info { margin-top: 18px; padding: 15px; border-radius: 12px; background: #e8f4ed; color: var(--ink); line-height: 1.45; }
+.contact { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 700; }

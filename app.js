@@ -1,55 +1,122 @@
 const products = [
-  ["🧘 Myo-Inositol", "310 000"],
-  ["⚡ L-Carnitine (1000 mg)", "385 000"],
-  ["☀️ Vitamin D-3 (50 000 IU)", "235 000"],
-  ["🐟 Omega-3 Fish Oil (Sports Research)", "450 000"],
-  ["🦴 Vitamin D3 + K2 (Sports Research)", "355 000"],
-  ["💙 Super Omega 3 (1 200 mg Omega-3s + 30 Soft Gels Free)", "395 000"],
-  ["💪 Tri Amino", "240 000"],
-  ["🌿 Digest Basic", "260 000"],
-  ["🛡️ Selenium (100 mcg)", "120 000"],
+  { id: "myo", name: "🧘 Myo-Inositol", price: 310000 },
+  { id: "carnitine", name: "⚡ L-Carnitine (1000 mg)", price: 385000 },
+  { id: "d3", name: "☀️ Vitamin D-3 (50 000 IU)", price: 235000 },
+  { id: "fish", name: "🐟 Omega-3 Fish Oil (Sports Research)", price: 450000 },
+  { id: "k2", name: "🦴 Vitamin D3 + K2 (Sports Research)", price: 355000 },
+  { id: "super", name: "💙 Super Omega 3 (1 200 mg Omega-3s + 30 Soft Gels Free)", price: 395000 },
+  { id: "amino", name: "💪 Tri Amino", price: 240000 },
+  { id: "digest", name: "🌿 Digest Basic", price: 260000 },
+  { id: "selenium", name: "🛡️ Selenium (100 mcg)", price: 120000 },
 ];
 
 const copy = {
-  ru: { title: "🌿 Витамины для здоровья", subtitle: "Выберите товар и оформите заказ", buy: "🛒 Заказать", price: "сум" },
-  en: { title: "🌿 Vitamins for health", subtitle: "Choose a product and place your order", buy: "🛒 Order", price: "UZS" },
-  uz: { title: "🌿 Sog‘liq uchun vitaminlar", subtitle: "Mahsulotni tanlang va buyurtma bering", buy: "🛒 Buyurtma berish", price: "so‘m" },
+  ru: {
+    title: "🌿 Витамины для здоровья", subtitle: "Выберите товары и добавьте их в корзину",
+    sum: "сум", cart: "🛒 Корзина", empty: "Корзина пока пуста", back: "← Каталог",
+    total: "Итого", pay: "💳 Перейти к оплате", choosePayment: "Выберите способ оплаты",
+    selected: "Вы выбрали", help: "Чтобы завершить оплату, напишите менеджеру", contact: "💬 Написать менеджеру",
+  },
+  en: {
+    title: "🌿 Vitamins for health", subtitle: "Select products and add them to your cart",
+    sum: "UZS", cart: "🛒 Cart", empty: "Your cart is empty", back: "← Catalog",
+    total: "Total", pay: "💳 Proceed to payment", choosePayment: "Choose payment method",
+    selected: "You selected", help: "To complete payment, contact the manager", contact: "💬 Contact manager",
+  },
+  uz: {
+    title: "🌿 Sog‘liq uchun vitaminlar", subtitle: "Mahsulotlarni tanlang va savatga qo‘shing",
+    sum: "so‘m", cart: "🛒 Savat", empty: "Savatingiz hozircha bo‘sh", back: "← Katalog",
+    total: "Jami", pay: "💳 To‘lovga o‘tish", choosePayment: "To‘lov usulini tanlang",
+    selected: "Siz tanladingiz", help: "To‘lovni yakunlash uchun menejerga yozing", contact: "💬 Menejerga yozish",
+  },
 };
 
 let language = "ru";
+let view = "catalog";
+const cart = {};
 const telegram = window.Telegram?.WebApp;
 telegram?.ready();
 telegram?.expand();
+
+const formatPrice = (price) => price.toLocaleString("ru-RU").replace(/,/g, " ");
+const countItems = () => Object.values(cart).reduce((total, count) => total + count, 0);
+const totalPrice = () => products.reduce((total, product) => total + product.price * (cart[product.id] || 0), 0);
+
+function changeQuantity(id, amount) {
+  cart[id] = Math.max(0, (cart[id] || 0) + amount);
+  if (cart[id] === 0) delete cart[id];
+  render();
+}
+
+function renderCatalog(text) {
+  return products.map((product) => {
+    const quantity = cart[product.id] || 0;
+    return `<article class="product">
+      <h2>${product.name}</h2>
+      <p class="price">${formatPrice(product.price)} ${text.sum}</p>
+      <div class="quantity">
+        <span>🛒</span>
+        <div class="counter">
+          <button data-action="minus" data-id="${product.id}">−</button>
+          <strong>${quantity}</strong>
+          <button data-action="plus" data-id="${product.id}">+</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderCart(text) {
+  const lines = products.filter((product) => cart[product.id]).map((product) => `
+    <div class="cart-line">
+      <div><p><strong>${product.name}</strong></p><p>${formatPrice(product.price)} ${text.sum}</p></div>
+      <div class="counter">
+        <button data-action="minus" data-id="${product.id}">−</button>
+        <strong>${cart[product.id]}</strong>
+        <button data-action="plus" data-id="${product.id}">+</button>
+      </div>
+    </div>`).join("");
+  return `<div class="cart-header"><h2>${text.cart}</h2><button class="back" data-view="catalog">${text.back}</button></div>
+    ${lines || `<p>${text.empty}</p>`}
+    ${lines ? `<div class="total"><span>${text.total}</span><span>${formatPrice(totalPrice())} ${text.sum}</span></div><button class="buy" data-view="payment">${text.pay}</button>` : ""}`;
+}
+
+function renderPayment(text) {
+  return `<div class="cart-header"><h2>💳 ${text.choosePayment}</h2><button class="back" data-view="cart">${text.back}</button></div>
+    <button class="payment-method" data-payment="Click">🟢 Click</button>
+    <button class="payment-method" data-payment="Payme">🔵 Payme</button>
+    <button class="payment-method" data-payment="Visa">💳 Visa</button>
+    <div id="paymentInfo"></div>`;
+}
 
 function render() {
   const text = copy[language];
   document.documentElement.lang = language;
   document.querySelector("#title").textContent = text.title;
   document.querySelector("#subtitle").textContent = text.subtitle;
-  document.querySelector("#products").innerHTML = products.map(([name, price]) => `
-    <article class="product">
-      <h2>${name}</h2>
-      <p class="price">${price} ${text.price}</p>
-      <button class="buy" data-product="${name}">${text.buy}</button>
-    </article>
-  `).join("");
+  const content = document.querySelector("#products");
+  content.innerHTML = view === "catalog" ? renderCatalog(text) : view === "cart" ? renderCart(text) : renderPayment(text);
 
-  document.querySelectorAll(".buy").forEach((button) => {
-    button.addEventListener("click", () => {
-      const message = `${text.buy}: ${button.dataset.product}`;
-      if (telegram) telegram.openTelegramLink("https://t.me/foltin");
-      else window.open("https://t.me/foltin", "_blank");
-    });
-  });
+  const cartButton = document.querySelector("#cartButton");
+  const items = countItems();
+  cartButton.classList.toggle("hidden", view !== "catalog" || !items);
+  cartButton.textContent = `${text.cart} (${items}) — ${formatPrice(totalPrice())} ${text.sum}`;
+
+  content.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", () => changeQuantity(button.dataset.id, button.dataset.action === "plus" ? 1 : -1)));
+  content.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => { view = button.dataset.view; render(); }));
+  content.querySelectorAll("[data-payment]").forEach((button) => button.addEventListener("click", () => showPayment(text, button.dataset.payment)));
 }
 
-document.querySelectorAll(".language").forEach((button) => {
-  button.addEventListener("click", () => {
-    language = button.dataset.lang;
-    document.querySelectorAll(".language").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    render();
-  });
-});
+function showPayment(text, payment) {
+  document.querySelector("#paymentInfo").innerHTML = `<div class="payment-info">${text.selected}: <strong>${payment}</strong>.<br>${text.help}: @foltin<br><a class="contact" href="https://t.me/foltin">${text.contact}</a></div>`;
+}
+
+document.querySelector("#cartButton").addEventListener("click", () => { view = "cart"; render(); });
+document.querySelectorAll(".language").forEach((button) => button.addEventListener("click", () => {
+  language = button.dataset.lang;
+  document.querySelectorAll(".language").forEach((item) => item.classList.remove("active"));
+  button.classList.add("active");
+  render();
+}));
 
 render();
