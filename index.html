@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitalife</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow" id="eyebrow">VITALIFE</p>
+        <h1 id="title">Витамины для здоровья</h1>
+        <p class="subtitle" id="subtitle">Выберите товар и оформите заказ</p>
+      </header>
+
+      <div class="languages" aria-label="Language">
+        <button class="language active" data-lang="ru">Русский</button>
+        <button class="language" data-lang="en">English</button>
+        <button class="language" data-lang="uz">O‘zbekcha</button>
+      </div>
+
+      <section class="products" id="products"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

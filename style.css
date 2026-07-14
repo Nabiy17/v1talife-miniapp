@@ -1,0 +1,42 @@
+:root {
+  --bg: #f7f8f4;
+  --ink: #1d302a;
+  --muted: #68766f;
+  --accent: #25785e;
+  --card: #ffffff;
+  --line: #e4e9e4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+.app { max-width: 680px; margin: auto; padding: 28px 16px 40px; }
+.eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; margin: 0 0 8px; font-size: 12px; }
+h1 { margin: 0; font-size: 28px; }
+.subtitle { margin: 9px 0 22px; color: var(--muted); }
+
+.languages { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 18px; }
+.language {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 9px 13px; white-space: nowrap; font-size: 14px;
+}
+.language.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+.products { display: grid; gap: 12px; }
+.product {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px; box-shadow: 0 3px 12px rgba(29, 48, 42, .04);
+}
+.product h2 { margin: 0 0 8px; font-size: 17px; line-height: 1.25; }
+.price { font-size: 18px; color: var(--accent); font-weight: 700; margin: 0 0 14px; }
+.buy {
+  width: 100%; border: 0; background: var(--accent); color: white;
+  border-radius: 10px; padding: 12px; font-weight: 700; font-size: 15px;
+}
+.buy:active { opacity: .82; }
