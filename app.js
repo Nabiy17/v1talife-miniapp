@@ -1,13 +1,15 @@
 const products = [
   { id: "myo", name: "Myo-Inositol", price: 310000, image: "myo-inositol.jpg" },
   { id: "carnitine", name: "L-Carnitine (1000 mg)", price: 385000, image: "l-carnitine.jpg" },
-  { id: "d3", name: "Vitamin D-3 (50 000 IU)", price: 235000, image: "vitamin-d3.jpg" },
+  { id: "d3", name: "Vitamin D-3 (50 000 IU)", price: 255000, image: "vitamin-d3.jpg" },
   { id: "fish", name: "Omega-3 Fish Oil (Sports Research)", price: 450000, image: "omega-3-fish-oil.jpg" },
   { id: "k2", name: "Vitamin D3 + K2 (Sports Research)", price: 355000, image: "vitamin-d3-k2.jpg" },
   { id: "super", name: "Super Omega 3 (1 200 mg Omega-3s + 30 Soft Gels Free)", price: 395000, image: "super-omega-3.jpg" },
   { id: "amino", name: "Tri Amino", price: 240000, image: "tri-amino.jpg" },
   { id: "digest", name: "Digest Basic", price: 260000, image: "digest-basic.jpg" },
   { id: "selenium", name: "Selenium (100 mcg)", price: 120000, image: "selenium.jpg" },
+  { id: "collagen-peptides", name: "Collagen Peptides", price: 600000, image: "collagen-peptides.jpg" },
+  { id: "marine-collagen", name: "Marine Collagen", price: 650000, image: "marine-collagen.jpg" },
 ];
 
 const copy = {
